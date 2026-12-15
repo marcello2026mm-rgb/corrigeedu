@@ -677,7 +677,60 @@ function excluirAluno(id){
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
+
 <script src="relatorios.js"></script>
+
+<script src="perfil.js"></script>
+
+<script>
+
+const abrirOriginal = abrir;
+
+abrir = function(pagina) {
+
+    pararCamera();
+
+    if (pagina === "avaliacoes" ||
+        pagina === "gabaritos") {
+
+        abrirAvaliacoes();
+
+    } else if (pagina === "cartoes") {
+
+        abrirCartoes();
+
+    } else if (pagina === "corrigir") {
+
+        abrirCorrecao();
+
+    } else if (pagina === "resultados") {
+
+        abrirResultados();
+
+    } else if (pagina === "questoes" ||
+               pagina === "relatorios" ||
+               pagina === "desempenho") {
+
+        abrirDesempenho();
+
+    } else if (pagina === "perfil") {
+
+        abrirPerfil();
+
+    } else {
+
+        abrirOriginal(pagina);
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
+
+ <script src="perfil.js"></script>
 
 
 <script>
