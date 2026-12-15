@@ -653,6 +653,7 @@ function excluirAluno(id){
 
 
 
+
 <script src="avaliacoes.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -662,8 +663,13 @@ function excluirAluno(id){
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 
 <script src="correcao.js"></script>
+
 <script src="omr.js"></script>
+
 <script src="simulador.js"></script>
+
+<script src="desempenho.js"></script>
+
 <script>
 
 const abrirOriginal = abrir;
@@ -688,6 +694,12 @@ abrir = function(pagina) {
     } else if (pagina === "resultados") {
 
         abrirResultados();
+
+    } else if (pagina === "questoes" ||
+               pagina === "relatorios" ||
+               pagina === "desempenho") {
+
+        abrirDesempenho();
 
     } else {
 
