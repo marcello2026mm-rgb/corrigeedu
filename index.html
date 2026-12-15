@@ -648,7 +648,28 @@ function excluirAluno(id){
 
 }
 
+
+</script>
+
+<script src="avaliacoes.js"></script>
+
+<script>
+const abrirOriginal = abrir;
+
+abrir = function(pagina) {
+    if (pagina === "avaliacoes" ||
+        pagina === "gabaritos") {
+
+        abrirAvaliacoes();
+
+    } else {
+
+        abrirOriginal(pagina);
+
+    }
+};
 </script>
 
 </body>
 </html>
+
