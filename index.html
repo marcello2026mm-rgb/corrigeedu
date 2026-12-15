@@ -651,25 +651,37 @@ function excluirAluno(id){
 
 </script>
 
+
 <script src="avaliacoes.js"></script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script src="cartoes.js"></script>
+
 <script>
+
 const abrirOriginal = abrir;
 
 abrir = function(pagina) {
+
     if (pagina === "avaliacoes" ||
         pagina === "gabaritos") {
 
         abrirAvaliacoes();
+
+    } else if (pagina === "cartoes") {
+
+        abrirCartoes();
 
     } else {
 
         abrirOriginal(pagina);
 
     }
+
 };
+
 </script>
 
 </body>
 </html>
-
