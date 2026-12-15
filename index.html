@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#164e63">
+<title>CorrigeEdu</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #164e63;
+    color: white;
+    padding: 25px 20px;
+    border-radius: 0 0 24px 24px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin-bottom: 0;
+    font-size: 14px;
+    color: #cffafe;
+}
+
+main {
+    max-width: 650px;
+    margin: auto;
+    padding: 18px;
+    padding-bottom: 100px;
+}
+
+.scan {
+    background: #15803d;
+    color: white;
+    border: none;
+    border-radius: 18px;
+    width: 100%;
+    padding: 25px;
+    font-size: 22px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.scan small {
+    display: block;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 22px 10px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 120px;
+    color: #164e63;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.card span {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #ddd;
+    padding: 12px 0;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #164e63;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+nav span {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 4px;
+}
+
+.pagina {
+    display: none;
+}
+
+.pagina.ativa {
+    display: block;
+}
+
+.painel {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.voltar {
+    background: #164e63;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CorrigeEdu</h1>
+    <p>Correção inteligente de avaliações</p>
+</header>
+
+<main>
+
+<section id="inicio" class="pagina ativa">
+
+    <h2>Olá, professor!</h2>
+    <p>O que deseja fazer hoje?</p>
+
+    <button class="scan" onclick="abrir('corrigir')">
+        📷 Corrigir provas
+        <small>Utilize a câmera do celular</small>
+    </button>
+
+    <div class="grid">
+
+        <button class="card" onclick="abrir('avaliacoes')">
+            <span>📝</span>
+            Nova avaliação
+        </button>
+
+        <button class="card" onclick="abrir('turmas')">
+            <span>👥</span>
+            Minhas turmas
+        </button>
+
+        <button class="card" onclick="abrir('alunos')">
+            <span>🎓</span>
+            Cadastro de alunos
+        </button>
+
+        <button class="card" onclick="abrir('gabaritos')">
+            <span>📋</span>
+            Gabaritos
+        </button>
+
+        <button class="card" onclick="abrir('cartoes')">
+            <span>📄</span>
+            Cartões-resposta
+        </button>
+
+        <button class="card" onclick="abrir('resultados')">
+            <span>📊</span>
+            Desempenho das turmas
+        </button>
+
+        <button class="card" onclick="abrir('questoes')">
+            <span>📈</span>
+            Análise por questão
+        </button>
+
+        <button class="card" onclick="abrir('relatorios')">
+            <span>📑</span>
+            Relatórios
+        </button>
+
+    </div>
+
+    <footer>
+        CorrigeEdu — Versão 1.0<br>
+        Tecnologia a serviço da educação
+    </footer>
+
+</section>
+
+<section id="modulo" class="pagina">
+
+    <div class="painel">
+        <h2 id="tituloModulo"></h2>
+        <p id="descricaoModulo"></p>
+        <p>Funcionalidade em desenvolvimento.</p>
+    </div>
+
+    <button class="voltar" onclick="abrir('inicio')">
+        ← Voltar ao início
+    </button>
+
+</section>
+
+</main>
+
+<nav>
+
+    <button onclick="abrir('inicio')">
+        <span>🏠</span>
+        Início
+    </button>
+
+    <button onclick="abrir('avaliacoes')">
+        <span>📝</span>
+        Avaliações
+    </button>
+
+    <button onclick="abrir('resultados')">
+        <span>📊</span>
+        Resultados
+    </button>
+
+    <button onclick="abrir('perfil')">
+        <span>👤</span>
+        Perfil
+    </button>
+
+</nav>
+
+<script>
+
+const modulos = {
+    avaliacoes: [
+        "Nova avaliação",
+        "Cadastre provas, disciplinas, questões e valores."
+    ],
+    turmas: [
+        "Minhas turmas",
+        "Cadastre e organize suas turmas."
+    ],
+    alunos: [
+        "Cadastro de alunos",
+        "Organize os estudantes por turma."
+    ],
+    gabaritos: [
+        "Gabaritos",
+        "Informe as alternativas corretas das avaliações."
+    ],
+    cartoes: [
+        "Cartões-resposta",
+        "Gere cartões-resposta personalizados com QR Code."
+    ],
+    corrigir: [
+        "Corrigir provas",
+        "Correção pela câmera utilizando QR Code e reconhecimento de marcas."
+    ],
+    resultados: [
+        "Desempenho das turmas",
+        "Consulte notas, médias e desempenho coletivo."
+    ],
+    questoes: [
+        "Análise por questão",
+        "Identifique as questões com mais acertos e erros."
+    ],
+    relatorios: [
+        "Relatórios pedagógicos",
+        "Consulte e exporte os resultados das avaliações."
+    ],
+    perfil: [
+        "Perfil do professor",
+        "Gerencie suas informações e preferências."
+    ]
+};
+
+function abrir(pagina) {
+
+    document.querySelectorAll(".pagina").forEach(
+        item => item.classList.remove("ativa")
+    );
+
+    if (pagina === "inicio") {
+
+        document.getElementById("inicio")
+            .classList.add("ativa");
+
+    } else if (modulos[pagina]) {
+
+        document.getElementById("tituloModulo")
+            .textContent = modulos[pagina][0];
+
+        document.getElementById("descricaoModulo")
+            .textContent = modulos[pagina][1];
+
+        document.getElementById("modulo")
+            .classList.add("ativa");
+
+    }
+
+    window.scrollTo(0, 0);
+}
+
+</script>
+
+</body>
+</html>
