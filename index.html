@@ -652,17 +652,24 @@ function excluirAluno(id){
 </script>
 
 
+
 <script src="avaliacoes.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script src="cartoes.js"></script>
 
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+<script src="correcao.js"></script>
+
 <script>
 
 const abrirOriginal = abrir;
 
 abrir = function(pagina) {
+
+    pararCamera();
 
     if (pagina === "avaliacoes" ||
         pagina === "gabaritos") {
@@ -672,6 +679,14 @@ abrir = function(pagina) {
     } else if (pagina === "cartoes") {
 
         abrirCartoes();
+
+    } else if (pagina === "corrigir") {
+
+        abrirCorrecao();
+
+    } else if (pagina === "resultados") {
+
+        abrirResultados();
 
     } else {
 
