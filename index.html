@@ -8,141 +8,142 @@
 <title>CorrigeEdu</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#1e293b;
 }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+header{
+ background:#164e63;
+ color:white;
+ padding:25px 20px;
+ border-radius:0 0 24px 24px;
 }
-
-header {
-    background: #164e63;
-    color: white;
-    padding: 25px 20px;
-    border-radius: 0 0 24px 24px;
+header h1{margin:0;font-size:30px}
+header p{font-size:14px;color:#cffafe}
+main{
+ max-width:650px;
+ margin:auto;
+ padding:18px 18px 110px;
 }
-
-header h1 {
-    margin: 0;
-    font-size: 30px;
+button{cursor:pointer;font-family:inherit}
+.scan{
+ background:#15803d;
+ color:white;
+ border:0;
+ border-radius:18px;
+ width:100%;
+ padding:25px;
+ font-size:22px;
+ margin-bottom:20px;
 }
-
-header p {
-    margin-bottom: 0;
-    font-size: 14px;
-    color: #cffafe;
+.scan small{
+ display:block;
+ font-size:13px;
+ margin-top:10px;
 }
-
-main {
-    max-width: 650px;
-    margin: auto;
-    padding: 18px;
-    padding-bottom: 100px;
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
 }
-
-.scan {
-    background: #15803d;
-    color: white;
-    border: none;
-    border-radius: 18px;
-    width: 100%;
-    padding: 25px;
-    font-size: 22px;
-    cursor: pointer;
-    margin-bottom: 20px;
+.card{
+ background:white;
+ border:1px solid #e2e8f0;
+ border-radius:15px;
+ padding:22px 10px;
+ min-height:120px;
+ color:#164e63;
+ font-size:14px;
+ font-weight:bold;
 }
-
-.scan small {
-    display: block;
-    font-size: 13px;
-    margin-top: 10px;
+.card span{
+ display:block;
+ font-size:32px;
+ margin-bottom:12px;
 }
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:white;
+ display:flex;
+ justify-content:space-around;
+ border-top:1px solid #ddd;
+ padding:12px 0;
+ padding-bottom:max(12px,env(safe-area-inset-bottom));
 }
-
-.card {
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 15px;
-    padding: 22px 10px;
-    text-align: center;
-    cursor: pointer;
-    min-height: 120px;
-    color: #164e63;
-    font-size: 14px;
-    font-weight: bold;
+nav button{
+ background:none;
+ border:0;
+ color:#164e63;
+ font-size:12px;
 }
-
-.card span {
-    display: block;
-    font-size: 32px;
-    margin-bottom: 12px;
+nav span{display:block;font-size:23px;margin-bottom:4px}
+.pagina{display:none}
+.pagina.ativa{display:block}
+.painel{
+ background:white;
+ border-radius:15px;
+ padding:20px;
+ margin-bottom:15px;
 }
-
-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: white;
-    display: flex;
-    justify-content: space-around;
-    border-top: 1px solid #ddd;
-    padding: 12px 0;
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+label{
+ display:block;
+ font-weight:bold;
+ font-size:14px;
+ margin:12px 0 6px;
 }
-
-nav button {
-    background: none;
-    border: none;
-    color: #164e63;
-    cursor: pointer;
-    font-size: 12px;
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #cbd5e1;
+ border-radius:9px;
+ background:white;
+ font-size:16px;
+ color:#1e293b;
 }
-
-nav span {
-    display: block;
-    font-size: 23px;
-    margin-bottom: 4px;
+textarea{min-height:140px;resize:vertical}
+.btn{
+ background:#164e63;
+ color:white;
+ border:0;
+ border-radius:9px;
+ padding:13px 18px;
+ margin-top:12px;
+ font-size:14px;
 }
-
-.pagina {
-    display: none;
+.verde{background:#15803d}
+.vermelho{background:#b91c1c}
+.largo{width:100%}
+.registro{
+ border:1px solid #e2e8f0;
+ border-radius:10px;
+ padding:14px;
+ margin-top:10px;
+ overflow-wrap:anywhere;
 }
-
-.pagina.ativa {
-    display: block;
+.registro small{
+ display:block;
+ color:#64748b;
+ margin-top:6px;
 }
-
-.painel {
-    background: white;
-    border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 15px;
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.aviso{
+ background:#e0f2fe;
+ color:#164e63;
+ padding:12px;
+ border-radius:9px;
+ font-size:13px;
 }
-
-.voltar {
-    background: #164e63;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 20px;
-    cursor: pointer;
-}
-
-footer {
-    text-align: center;
-    color: #64748b;
-    font-size: 12px;
-    margin-top: 25px;
+footer{
+ text-align:center;
+ color:#64748b;
+ font-size:12px;
+ margin-top:25px;
 }
 </style>
 </head>
@@ -150,183 +151,501 @@ footer {
 <body>
 
 <header>
-    <h1>CorrigeEdu</h1>
-    <p>Correção inteligente de avaliações</p>
+<h1>CorrigeEdu</h1>
+<p>Correção inteligente de avaliações</p>
 </header>
 
 <main>
 
 <section id="inicio" class="pagina ativa">
 
-    <h2>Olá, professor!</h2>
-    <p>O que deseja fazer hoje?</p>
+<h2>Olá, professor!</h2>
+<p>O que deseja fazer hoje?</p>
 
-    <button class="scan" onclick="abrir('corrigir')">
-        📷 Corrigir provas
-        <small>Utilize a câmera do celular</small>
-    </button>
+<button class="scan" onclick="abrir('corrigir')">
+📷 Corrigir provas
+<small>Utilize a câmera do celular</small>
+</button>
 
-    <div class="grid">
+<div class="grid">
 
-        <button class="card" onclick="abrir('avaliacoes')">
-            <span>📝</span>
-            Nova avaliação
-        </button>
+<button class="card" onclick="abrir('avaliacoes')">
+<span>📝</span>Nova avaliação
+</button>
 
-        <button class="card" onclick="abrir('turmas')">
-            <span>👥</span>
-            Minhas turmas
-        </button>
+<button class="card" onclick="abrir('turmas')">
+<span>👥</span>Minhas turmas
+</button>
 
-        <button class="card" onclick="abrir('alunos')">
-            <span>🎓</span>
-            Cadastro de alunos
-        </button>
+<button class="card" onclick="abrir('alunos')">
+<span>🎓</span>Cadastro de alunos
+</button>
 
-        <button class="card" onclick="abrir('gabaritos')">
-            <span>📋</span>
-            Gabaritos
-        </button>
+<button class="card" onclick="abrir('gabaritos')">
+<span>📋</span>Gabaritos
+</button>
 
-        <button class="card" onclick="abrir('cartoes')">
-            <span>📄</span>
-            Cartões-resposta
-        </button>
+<button class="card" onclick="abrir('cartoes')">
+<span>📄</span>Cartões-resposta
+</button>
 
-        <button class="card" onclick="abrir('resultados')">
-            <span>📊</span>
-            Desempenho das turmas
-        </button>
+<button class="card" onclick="abrir('resultados')">
+<span>📊</span>Desempenho das turmas
+</button>
 
-        <button class="card" onclick="abrir('questoes')">
-            <span>📈</span>
-            Análise por questão
-        </button>
+<button class="card" onclick="abrir('questoes')">
+<span>📈</span>Análise por questão
+</button>
 
-        <button class="card" onclick="abrir('relatorios')">
-            <span>📑</span>
-            Relatórios
-        </button>
+<button class="card" onclick="abrir('relatorios')">
+<span>📑</span>Relatórios
+</button>
 
-    </div>
+</div>
 
-    <footer>
-        CorrigeEdu — Versão 1.0<br>
-        Tecnologia a serviço da educação
-    </footer>
+<footer>
+CorrigeEdu — Versão 1.1<br>
+Tecnologia a serviço da educação
+</footer>
+
+</section>
+
+<section id="turmas" class="pagina">
+
+<h2>👥 Minhas turmas</h2>
+
+<div class="painel">
+
+<h3 id="tituloCadastro">Cadastrar turma</h3>
+
+<form id="formTurma">
+
+<input type="hidden" id="turmaId">
+
+<label for="nomeTurma">Nome da turma</label>
+<input id="nomeTurma"
+placeholder="Ex.: 1º Administração" required>
+
+<label for="turno">Turno</label>
+<select id="turno">
+<option>Integral</option>
+<option>Manhã</option>
+<option>Tarde</option>
+<option>Noite</option>
+</select>
+
+<label for="ano">Ano letivo</label>
+<input id="ano" type="number"
+min="2000" max="2100" value="2027" required>
+
+<button type="submit" class="btn verde largo">
+Salvar turma
+</button>
+
+<button type="button" class="btn largo"
+onclick="limparTurma()">
+Limpar formulário
+</button>
+
+</form>
+</div>
+
+<div class="painel">
+<h3>Turmas cadastradas</h3>
+<div id="listaTurmas"></div>
+</div>
+
+<button class="btn" onclick="abrir('inicio')">
+← Voltar ao início
+</button>
+
+</section>
+
+<section id="alunos" class="pagina">
+
+<h2>🎓 Cadastro de alunos</h2>
+
+<div class="painel">
+
+<label for="turmaAluno">Selecione a turma</label>
+<select id="turmaAluno"
+onchange="mostrarAlunos()"></select>
+
+<label for="nomesAlunos">Nomes dos alunos</label>
+
+<textarea id="nomesAlunos"
+placeholder="Digite ou cole um nome por linha"></textarea>
+
+<p class="aviso">
+Você pode copiar uma lista de uma planilha
+e colar todos os nomes de uma só vez.
+</p>
+
+<button class="btn verde largo"
+onclick="salvarAlunos()">
+Cadastrar alunos
+</button>
+
+</div>
+
+<div class="painel">
+<h3>Alunos cadastrados</h3>
+<div id="listaAlunos"></div>
+</div>
+
+<button class="btn" onclick="abrir('inicio')">
+← Voltar ao início
+</button>
 
 </section>
 
 <section id="modulo" class="pagina">
 
-    <div class="painel">
-        <h2 id="tituloModulo"></h2>
-        <p id="descricaoModulo"></p>
-        <p>Funcionalidade em desenvolvimento.</p>
-    </div>
+<div class="painel">
+<h2 id="tituloModulo"></h2>
+<p id="descricaoModulo"></p>
+<p>Funcionalidade em desenvolvimento.</p>
+</div>
 
-    <button class="voltar" onclick="abrir('inicio')">
-        ← Voltar ao início
-    </button>
+<button class="btn" onclick="abrir('inicio')">
+← Voltar ao início
+</button>
 
 </section>
 
 </main>
 
 <nav>
+<button onclick="abrir('inicio')">
+<span>🏠</span>Início
+</button>
 
-    <button onclick="abrir('inicio')">
-        <span>🏠</span>
-        Início
-    </button>
+<button onclick="abrir('avaliacoes')">
+<span>📝</span>Avaliações
+</button>
 
-    <button onclick="abrir('avaliacoes')">
-        <span>📝</span>
-        Avaliações
-    </button>
+<button onclick="abrir('resultados')">
+<span>📊</span>Resultados
+</button>
 
-    <button onclick="abrir('resultados')">
-        <span>📊</span>
-        Resultados
-    </button>
-
-    <button onclick="abrir('perfil')">
-        <span>👤</span>
-        Perfil
-    </button>
-
+<button onclick="abrir('perfil')">
+<span>👤</span>Perfil
+</button>
 </nav>
 
 <script>
 
-const modulos = {
-    avaliacoes: [
-        "Nova avaliação",
-        "Cadastre provas, disciplinas, questões e valores."
-    ],
-    turmas: [
-        "Minhas turmas",
-        "Cadastre e organize suas turmas."
-    ],
-    alunos: [
-        "Cadastro de alunos",
-        "Organize os estudantes por turma."
-    ],
-    gabaritos: [
-        "Gabaritos",
-        "Informe as alternativas corretas das avaliações."
-    ],
-    cartoes: [
-        "Cartões-resposta",
-        "Gere cartões-resposta personalizados com QR Code."
-    ],
-    corrigir: [
-        "Corrigir provas",
-        "Correção pela câmera utilizando QR Code e reconhecimento de marcas."
-    ],
-    resultados: [
-        "Desempenho das turmas",
-        "Consulte notas, médias e desempenho coletivo."
-    ],
-    questoes: [
-        "Análise por questão",
-        "Identifique as questões com mais acertos e erros."
-    ],
-    relatorios: [
-        "Relatórios pedagógicos",
-        "Consulte e exporte os resultados das avaliações."
-    ],
-    perfil: [
-        "Perfil do professor",
-        "Gerencie suas informações e preferências."
-    ]
+const $ = id => document.getElementById(id);
+
+function carregar(chave){
+ try{
+  const dados=JSON.parse(localStorage.getItem(chave));
+  return Array.isArray(dados)?dados:[];
+ }catch{
+  return [];
+ }
+}
+
+let turmas=carregar("corrigeedu_turmas");
+let alunos=carregar("corrigeedu_alunos");
+
+function persistir(novasTurmas,novosAlunos){
+ try{
+  localStorage.setItem("corrigeedu_turmas",
+   JSON.stringify(novasTurmas));
+  localStorage.setItem("corrigeedu_alunos",
+   JSON.stringify(novosAlunos));
+  turmas=novasTurmas;
+  alunos=novosAlunos;
+  return true;
+ }catch{
+  alert("Não foi possível salvar. Verifique o armazenamento do navegador.");
+  return false;
+ }
+}
+
+function novoId(){
+ return crypto.randomUUID();
+}
+
+const modulos={
+ avaliacoes:["Nova avaliação","Cadastre suas avaliações."],
+ gabaritos:["Gabaritos","Informe as respostas corretas."],
+ cartoes:["Cartões-resposta","Gere cartões com QR Code."],
+ corrigir:["Corrigir provas","Correção automática pela câmera."],
+ resultados:["Desempenho das turmas","Consulte notas e médias."],
+ questoes:["Análise por questão","Identifique acertos e erros."],
+ relatorios:["Relatórios","Consulte os resultados pedagógicos."],
+ perfil:["Perfil","Informações do professor."]
 };
 
-function abrir(pagina) {
+function abrir(pagina){
 
-    document.querySelectorAll(".pagina").forEach(
-        item => item.classList.remove("ativa")
-    );
+ document.querySelectorAll(".pagina").forEach(
+  item=>item.classList.remove("ativa")
+ );
 
-    if (pagina === "inicio") {
+ if(["inicio","turmas","alunos"].includes(pagina)){
 
-        document.getElementById("inicio")
-            .classList.add("ativa");
+  $(pagina).classList.add("ativa");
 
-    } else if (modulos[pagina]) {
+  if(pagina==="turmas") mostrarTurmas();
 
-        document.getElementById("tituloModulo")
-            .textContent = modulos[pagina][0];
+  if(pagina==="alunos"){
+   atualizarSelecao();
+   mostrarAlunos();
+  }
 
-        document.getElementById("descricaoModulo")
-            .textContent = modulos[pagina][1];
+ }else if(modulos[pagina]){
 
-        document.getElementById("modulo")
-            .classList.add("ativa");
+  $("tituloModulo").textContent=modulos[pagina][0];
+  $("descricaoModulo").textContent=modulos[pagina][1];
+  $("modulo").classList.add("ativa");
 
-    }
+ }
 
-    window.scrollTo(0, 0);
+ window.scrollTo(0,0);
+}
+
+$("formTurma").addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const nome=$("nomeTurma").value.trim();
+ const turno=$("turno").value;
+ const ano=$("ano").value;
+ const id=$("turmaId").value;
+
+ if(!nome)return;
+
+ const duplicada=turmas.some(t=>
+  t.id!==id &&
+  t.nome.toLowerCase()===nome.toLowerCase() &&
+  t.ano===ano &&
+  t.turno===turno
+ );
+
+ if(duplicada){
+  alert("Esta turma já está cadastrada.");
+  return;
+ }
+
+ const registro={id:id||novoId(),nome,turno,ano};
+
+ const novasTurmas=id
+  ?turmas.map(t=>t.id===id?registro:t)
+  :[...turmas,registro];
+
+ if(persistir(novasTurmas,alunos)){
+  limparTurma();
+  mostrarTurmas();
+  alert("Turma salva com sucesso!");
+ }
+
+});
+
+function limparTurma(){
+ $("formTurma").reset();
+ $("turmaId").value="";
+ $("tituloCadastro").textContent="Cadastrar turma";
+}
+
+function criarBotao(texto,classe,acao){
+ const botao=document.createElement("button");
+ botao.textContent=texto;
+ botao.className="btn "+classe;
+ botao.onclick=acao;
+ return botao;
+}
+
+function mostrarTurmas(){
+
+ const lista=$("listaTurmas");
+ lista.replaceChildren();
+
+ if(!turmas.length){
+  lista.textContent="Nenhuma turma cadastrada.";
+  return;
+ }
+
+ turmas.forEach(t=>{
+
+  const item=document.createElement("div");
+  item.className="registro";
+
+  const nome=document.createElement("strong");
+  nome.textContent=t.nome;
+
+  const info=document.createElement("small");
+  const total=alunos.filter(a=>a.turmaId===t.id).length;
+
+  info.textContent=t.turno+" | "+t.ano+
+   " | "+total+" aluno(s)";
+
+  const acoes=document.createElement("div");
+  acoes.className="acoes";
+
+  acoes.append(
+   criarBotao("Editar","",()=>editarTurma(t.id)),
+   criarBotao("Excluir","vermelho",()=>excluirTurma(t.id))
+  );
+
+  item.append(nome,info,acoes);
+  lista.append(item);
+
+ });
+
+}
+
+function editarTurma(id){
+
+ const t=turmas.find(t=>t.id===id);
+ if(!t)return;
+
+ $("turmaId").value=t.id;
+ $("nomeTurma").value=t.nome;
+ $("turno").value=t.turno;
+ $("ano").value=t.ano;
+ $("tituloCadastro").textContent="Editar turma";
+
+ window.scrollTo(0,0);
+}
+
+function excluirTurma(id){
+
+ const total=alunos.filter(a=>a.turmaId===id).length;
+
+ if(!confirm("Excluir esta turma e seus "+total+
+ " aluno(s)?"))return;
+
+ if(persistir(
+  turmas.filter(t=>t.id!==id),
+  alunos.filter(a=>a.turmaId!==id)
+ )){
+  limparTurma();
+  mostrarTurmas();
+ }
+}
+
+function atualizarSelecao(){
+
+ const campo=$("turmaAluno");
+ const anterior=campo.value;
+
+ campo.replaceChildren(
+  new Option("Selecione uma turma","")
+ );
+
+ turmas.forEach(t=>{
+  campo.add(new Option(
+   t.nome+" - "+t.ano+" ("+t.turno+")",t.id
+  ));
+ });
+
+ if(turmas.some(t=>t.id===anterior)){
+  campo.value=anterior;
+ }
+}
+
+function salvarAlunos(){
+
+ const turmaId=$("turmaAluno").value;
+
+ if(!turmaId){
+  alert("Selecione uma turma.");
+  return;
+ }
+
+ const nomes=$("nomesAlunos").value
+  .split(/\r?\n/)
+  .map(n=>n.trim())
+  .filter(Boolean);
+
+ if(!nomes.length){
+  alert("Informe pelo menos um nome.");
+  return;
+ }
+
+ const novos=nomes.map(nome=>({
+  id:novoId(),nome,turmaId
+ }));
+
+ if(persistir(turmas,[...alunos,...novos])){
+  $("nomesAlunos").value="";
+  mostrarAlunos();
+  alert(novos.length+" aluno(s) cadastrado(s)!");
+ }
+
+}
+
+function mostrarAlunos(){
+
+ const turmaId=$("turmaAluno").value;
+ const lista=$("listaAlunos");
+
+ lista.replaceChildren();
+
+ if(!turmaId){
+  lista.textContent="Selecione uma turma.";
+  return;
+ }
+
+ const filtrados=alunos
+  .filter(a=>a.turmaId===turmaId)
+  .sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+
+ const total=document.createElement("p");
+ total.textContent="Total de alunos: "+filtrados.length;
+ lista.append(total);
+
+ filtrados.forEach((a,i)=>{
+
+  const item=document.createElement("div");
+  item.className="registro";
+
+  const nome=document.createElement("strong");
+  nome.textContent=(i+1)+". "+a.nome;
+
+  const acoes=document.createElement("div");
+  acoes.className="acoes";
+
+  acoes.append(
+   criarBotao("Editar","",()=>editarAluno(a.id)),
+   criarBotao("Excluir","vermelho",()=>excluirAluno(a.id))
+  );
+
+  item.append(nome,acoes);
+  lista.append(item);
+
+ });
+
+}
+
+function editarAluno(id){
+
+ const aluno=alunos.find(a=>a.id===id);
+ if(!aluno)return;
+
+ const nome=prompt("Editar nome:",aluno.nome);
+
+ if(nome===null||!nome.trim())return;
+
+ if(persistir(turmas,alunos.map(a=>
+  a.id===id?{...a,nome:nome.trim()}:a
+ ))){
+  mostrarAlunos();
+ }
+
+}
+
+function excluirAluno(id){
+
+ if(!confirm("Deseja excluir este aluno?"))return;
+
+ if(persistir(turmas,alunos.filter(a=>a.id!==id))){
+  mostrarAlunos();
+ }
+
 }
 
 </script>
