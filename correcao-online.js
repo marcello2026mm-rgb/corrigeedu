@@ -1,5 +1,5 @@
 
-/* CORRIGEEDU 2.0.9 */
+/* CORRIGEEDU 2.0.10 */
 /* CORRECAO DE PROVAS ONLINE */
 
 let sessaoCorrecaoOnline = 0;
@@ -66,21 +66,21 @@ identificarCartao = async function(texto) {
                 .select("*")
                 .eq("id", codigo.avaliacao)
                 .eq("professor_id", professorId)
-                .single(),
+                .limit(2),
 
             bancoSupabase
                 .from("alunos")
                 .select("*")
                 .eq("id", codigo.aluno)
                 .eq("professor_id", professorId)
-                .single(),
+                .limit(2),
 
             bancoSupabase
                 .from("turmas")
                 .select("*")
                 .eq("id", codigo.turma)
                 .eq("professor_id", professorId)
-                .single(),
+                .limit(2),
 
             bancoSupabase
                 .from("gabaritos")
@@ -95,12 +95,25 @@ identificarCartao = async function(texto) {
                 .eq("avaliacao_id", codigo.avaliacao)
                 .eq("aluno_id", codigo.aluno)
                 .eq("professor_id", professorId)
-                .maybeSingle()
+                .limit(2)
         ]);
 
-        for (const consulta of consultas) {
+        const nomes = ["Avaliação", "Aluno", "Turma", "Gabarito", "Resultado"];
+        for (let i = 0; i < consultas.length; i++) {
+            if (consultas[i].error) {
+                throw new Error(nomes[i] + ": falha na consulta (" +
+                    consultas[i].error.message + ").");
+            }
+        }
 
-            if (consulta.error) throw consulta.error;
+        for (const i of [0, 1, 2, 4]) {
+            const registros = consultas[i].data || [];
+            if (registros.length > 1) {
+                throw new Error(nomes[i] + ": registros duplicados no banco.");
+            }
+            if (i !== 4 && registros.length === 0) {
+                throw new Error(nomes[i] + ": registro não encontrado ou sem acesso nesta conta. Confira se o cartão foi gerado online.");
+            }
         }
 
         if (sessao !== sessaoCorrecaoOnline ||
@@ -109,11 +122,11 @@ identificarCartao = async function(texto) {
             return;
         }
 
-        const avaliacao = consultas[0].data;
-        const aluno = consultas[1].data;
-        const turma = consultas[2].data;
+        const avaliacao = consultas[0].data[0];
+        const aluno = consultas[1].data[0];
+        const turma = consultas[2].data[0];
         const questoes = consultas[3].data;
-        const anterior = consultas[4].data;
+        const anterior = consultas[4].data[0] || null;
 
         if (avaliacao.turma_id !== turma.id ||
             aluno.turma_id !== turma.id) {
