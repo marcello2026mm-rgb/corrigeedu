@@ -695,6 +695,7 @@ function excluirAluno(id){
 <script src="alunos-online.js"></script>
 <script src="avaliacoes-online.js"></script>
  <script src="cartoes-online.js"></script>
+ <script src="correcao-online.js"></script>
 
 <script>
 
@@ -718,9 +719,8 @@ abrir = function(pagina) {
 
         abrirCorrecao();
 
-    } else if (pagina === "resultados") {
-
-        abrirResultados();
+   } else if (pagina === "resultados") {
+    abrirResultadosOnline();
 
     } else if (pagina === "questoes" ||
                pagina === "relatorios" ||
