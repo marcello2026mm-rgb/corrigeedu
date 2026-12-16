@@ -6,6 +6,7 @@ let documentoLote = null;
 let registrosLote = [];
 let sessaoLote = 0;
 let processandoLote = false;
+mostrarRegistrosLote();
 
 const abrirCorrecaoAntesLote = abrirCorrecao;
 
