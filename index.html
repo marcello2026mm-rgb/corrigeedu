@@ -691,6 +691,7 @@ function excluirAluno(id){
 <script src="sincronizacao.js"></script>
 <script src="perfil-online.js"></script>
 <script src="turmas-online.js"></script>
+<script src="alunos-online.js"></script>
 
 <script>
 
@@ -731,6 +732,10 @@ abrir = function(pagina) {
 
         abrirTurmasOnline();
 
+    } else if (pagina === "alunos") {
+
+        abrirAlunosOnline();
+
     } else {
 
         abrirOriginal(pagina);
@@ -749,3 +754,6 @@ abrir = function(pagina) {
 
 </body>
 </html>
+
+
+
