@@ -686,12 +686,14 @@ function excluirAluno(id){
 <script src="integracao.js"></script>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+
 <script src="supabase.js"></script>
 <script src="login.js"></script>
 <script src="sincronizacao.js"></script>
 <script src="perfil-online.js"></script>
 <script src="turmas-online.js"></script>
 <script src="alunos-online.js"></script>
+<script src="avaliacoes-online.js"></script>
 
 <script>
 
@@ -704,7 +706,7 @@ abrir = function(pagina) {
     if (pagina === "avaliacoes" ||
         pagina === "gabaritos") {
 
-        abrirAvaliacoes();
+        abrirAvaliacoesOnline();
 
     } else if (pagina === "cartoes") {
 
@@ -754,6 +756,3 @@ abrir = function(pagina) {
 
 </body>
 </html>
-
-
-
