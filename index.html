@@ -147,6 +147,23 @@ footer{
 }
 </style>
  <link rel="stylesheet" href="visual.css">
+ 
+<!-- Configuracoes PWA CorrigeEdu -->
+
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#164e63">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<meta name="apple-mobile-web-app-title" content="CorrigeEdu">
+
+<link rel="apple-touch-icon" href="./icone-192.png">
+
+<link rel="icon" type="image/png" href="./icone-192.png">
+
 </head>
 
 <body>
@@ -714,6 +731,7 @@ if (window.pdfjsLib) {
  <script src="excluir-conta.js"></script>
  <script src="interface.js"></script>
  <script src="navegacao.js"></script>
+ <script src="pwa.js"></script>
 
 <script>
 
@@ -770,11 +788,14 @@ abrir = function(pagina) {
 
 </script>
 
+
 <script>
 iniciarInterfaceCorrigeEdu();
 iniciarNavegacaoCorrigeEdu();
+iniciarPWACorrigeEdu();
 iniciarAutenticacao();
 </script>
+
 
 </body>
 </html>
