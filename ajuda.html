@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#164e63">
+
+<title>Central de Ajuda - CorrigeEdu</title>
+
+<link rel="icon" href="./icone-192.png">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 24px;
+}
+
+header {
+    background: #164e63;
+    color: white;
+}
+
+header h1 {
+    font-size: 30px;
+    margin: 0;
+}
+
+header p {
+    color: #cffafe;
+}
+
+h2 {
+    color: #164e63;
+    font-size: 23px;
+    margin-top: 30px;
+}
+
+.botao {
+    display: inline-block;
+    padding: 12px 18px;
+    background: #15803d;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    margin: 5px 5px 5px 0;
+}
+
+details {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    padding: 18px;
+}
+
+summary {
+    font-weight: bold;
+    color: #164e63;
+    cursor: pointer;
+}
+
+summary:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #0891b2;
+    outline-offset: 4px;
+}
+
+details p {
+    margin-bottom: 0;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.aviso {
+    padding: 15px;
+    background: #fff7ed;
+    color: #9a3412;
+    border-left: 4px solid #ea580c;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #164e63;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="container">
+
+        <h1>📚 Central de Ajuda</h1>
+
+        <p>CorrigeEdu - Guia de utilização</p>
+
+        <a class="botao" href="./index.html">
+
+            Acessar aplicativo
+
+        </a>
+
+        <a class="botao" href="./apresentacao.html">
+
+            Apresentação
+
+        </a>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <div class="aviso">
+
+        <strong>Versão em desenvolvimento.</strong>
+
+        Utilize somente dados fictícios enquanto os
+        testes de funcionamento e segurança são concluídos.
+
+    </div>
+
+    <label for="busca">
+
+        Buscar uma dúvida
+
+    </label>
+
+    <input
+        id="busca"
+        type="search"
+        placeholder="Ex.: gabarito, aluno, nota, câmera">
+
+    <p id="semResultado" role="status" hidden>
+
+        Nenhuma dúvida encontrada.
+
+    </p>
+
+    <h2>👤 Primeiros passos</h2>
+
+    <details>
+
+        <summary>Como criar uma conta?</summary>
+
+        <p>
+            Acesse o CorrigeEdu e utilize a opção de
+            cadastro disponível na tela inicial.
+            Preencha os dados solicitados e confirme
+            o e-mail, caso seja solicitado.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>Como cadastrar uma turma?</summary>
+
+        <ol>
+
+            <li>Acesse Início.</li>
+
+            <li>Clique em Turmas.</li>
+
+            <li>Informe o nome da turma.</li>
+
+            <li>Selecione o turno e o ano letivo.</li>
+
+            <li>Salve o cadastro.</li>
+
+        </ol>
+
+    </details>
+
+    <details>
+
+        <summary>Como cadastrar alunos?</summary>
+
+        <p>
+            Acesse Meus alunos, selecione uma turma,
+            informe os dados do aluno de teste e
+            salve o cadastro.
+        </p>
+
+    </details>
+
+    <h2>📝 Avaliações e gabaritos</h2>
+
+    <details>
+
+        <summary>Como criar uma avaliação?</summary>
+
+        <ol>
+
+            <li>Acesse o menu Provas.</li>
+
+            <li>Informe o nome e a disciplina.</li>
+
+            <li>Selecione a turma.</li>
+
+            <li>Defina a quantidade de questões.</li>
+
+            <li>Informe o valor total.</li>
+
+            <li>Preencha o gabarito e salve.</li>
+
+        </ol>
+
+    </details>
+
+    <details>
+
+        <summary>Como gerar cartões de respostas?</summary>
+
+        <p>
+            Acesse Cartões de respostas, selecione
+            a avaliação e os alunos. Gere os cartões
+            em PDF para impressão.
+        </p>
+
+    </details>
+
+    <h2>📷 Correção de avaliações</h2>
+
+    <details>
+
+        <summary>Como corrigir pela câmera?</summary>
+
+        <p>
+            Acesse Corrigir, ative a câmera e
+            posicione o cartão de respostas de modo
+            que o QR Code e as marcações estejam visíveis.
+            Confira as respostas antes de salvar.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>Como corrigir por imagem ou PDF?</summary>
+
+        <p>
+            Na tela Corrigir, selecione uma imagem
+            ou um PDF do cartão-resposta. Confira
+            a identificação e revise as alternativas
+            reconhecidas.
+        </p>
+
+        <p>
+            A correção por PDF e em lote ainda
+            está em validação.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>Como corrigir manualmente?</summary>
+
+        <ol>
+
+            <li>Acesse Corrigir.</li>
+
+            <li>Clique em Corrigir manualmente.</li>
+
+            <li>Selecione a avaliação.</li>
+
+            <li>Selecione o aluno.</li>
+
+            <li>Marque as respostas.</li>
+
+            <li>Confira a nota e salve.</li>
+
+        </ol>
+
+    </details>
+
+    <h2>📊 Notas e resultados</h2>
+
+    <details>
+
+        <summary>Como consultar as notas?</summary>
+
+        <p>
+            Acesse Notas no menu inferior.
+            Selecione uma avaliação para consultar
+            os resultados registrados online.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>Por que a nota não aparece?</summary>
+
+        <p>
+            Verifique se a correção foi salva,
+            se a conexão com a internet está
+            funcionando e se a avaliação selecionada
+            está correta.
+        </p>
+
+    </details>
+
+    <h2>⚙️ Problemas comuns</h2>
+
+    <details>
+
+        <summary>O QR Code mostra um texto JSON.</summary>
+
+        <p>
+            Isso é normal. O QR Code contém as
+            informações necessárias para identificar
+            o cartão. As respostas são reconhecidas
+            separadamente.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>A câmera não está funcionando.</summary>
+
+        <p>
+            Verifique as permissões do navegador
+            e a iluminação do ambiente. Caso
+            necessário, utilize a correção manual.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>Esqueci minha senha. O que fazer?</summary>
+
+        <p>
+            Utilize a opção Esqueci minha senha
+            na tela de login e verifique seu e-mail.
+            Caso apareça um erro de excesso de
+            solicitações, aguarde antes de tentar novamente.
+            A recuperação de senha ainda está em validação.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>O aplicativo está sem conexão.</summary>
+
+        <p>
+            Verifique sua conexão com a internet.
+            As funções de armazenamento online
+            precisam de acesso ao servidor.
+            Confirme sempre o salvamento na tela Notas.
+        </p>
+
+    </details>
+
+</main>
+
+<footer>
+
+    <strong>CorrigeEdu</strong>
+
+    <p>Tecnologia a serviço da educação.</p>
+
+</footer>
+
+<script>
+
+const busca = document.getElementById("busca");
+
+const itens =
+    [...document.querySelectorAll("details")];
+
+const semResultado =
+    document.getElementById("semResultado");
+
+function normalizar(texto) {
+
+    return texto
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+
+}
+
+busca.addEventListener("input", function() {
+
+    const termo = normalizar(busca.value.trim());
+
+    let total = 0;
+
+    itens.forEach(function(item) {
+
+        const texto = normalizar(item.textContent);
+
+        const mostrar = texto.includes(termo);
+
+        item.hidden = !mostrar;
+
+        if (mostrar) total++;
+
+    });
+
+    semResultado.hidden = total > 0;
+
+});
+
+</script>
+
+</body>
+
+</html>
