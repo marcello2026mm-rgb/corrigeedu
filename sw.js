@@ -1,16 +1,20 @@
 
 /* ========================================
-   CORRIGEEDU - VERSAO 2.2.0
-   Service Worker
+   CORRIGEEDU - VERSAO 2.2.8
+   Service Worker e pagina offline
 ======================================== */
 
-const CACHE_NAME = "corrigeedu-estatico-2.2.0";
+const CACHE_NAME = "corrigeedu-estatico-2.2.8";
 
 const ARQUIVOS_ESTATICOS = [
     "./visual.css",
     "./manifest.json",
     "./icone-192.png",
-    "./icone-512.png"
+    "./icone-512.png",
+    "./icone-maskable.png",
+    "./screenshot-mobile.png",
+    "./screenshot-desktop.png",
+    "./offline.html"
 ];
 
 const URLS_PERMITIDAS = new Set(
@@ -22,50 +26,62 @@ const URLS_PERMITIDAS = new Set(
     )
 );
 
+const URL_OFFLINE = new URL(
+    "./offline.html",
+    self.registration.scope
+).href;
+
 /* INSTALACAO */
 
 self.addEventListener("install", evento => {
 
-    evento.waitUntil((async () => {
+    evento.waitUntil(
 
-        const cache = await caches.open(CACHE_NAME);
+        caches.open(CACHE_NAME).then(async cache => {
 
-        await Promise.allSettled(
-            ARQUIVOS_ESTATICOS.map(
-                arquivo => cache.add(arquivo)
-            )
-        );
+            await cache.add(
+                new Request(URL_OFFLINE, {
+                    cache: "reload"
+                })
+            );
 
-    })());
+            await Promise.allSettled(
 
+                ARQUIVOS_ESTATICOS
+                    .filter(a => a !== "./offline.html")
+                    .map(arquivo => cache.add(arquivo))
+
+            );
+        })
+    );
 });
 
-/* ATIVACAO E LIMPEZA DE CACHE ANTIGO */
+/* ATIVACAO E LIMPEZA DO CACHE ANTIGO */
 
 self.addEventListener("activate", evento => {
 
-    evento.waitUntil((async () => {
+    evento.waitUntil(
 
-        const nomes = await caches.keys();
+        caches.keys().then(async nomes => {
 
-        await Promise.all(
-            nomes
-                .filter(nome =>
-                    nome.startsWith(
-                        "corrigeedu-estatico-"
-                    ) &&
-                    nome !== CACHE_NAME
-                )
-                .map(nome => caches.delete(nome))
-        );
+            await Promise.all(
 
-        await self.clients.claim();
+                nomes
+                    .filter(nome =>
+                        nome.startsWith(
+                            "corrigeedu-estatico-"
+                        ) &&
+                        nome !== CACHE_NAME
+                    )
+                    .map(nome => caches.delete(nome))
+            );
 
-    })());
-
+            await self.clients.claim();
+        })
+    );
 });
 
-/* GERENCIAMENTO DOS RECURSOS ESTATICOS */
+/* REQUISICOES */
 
 self.addEventListener("fetch", evento => {
 
@@ -73,62 +89,82 @@ self.addEventListener("fetch", evento => {
 
     if (requisicao.method !== "GET") return;
 
-    if (!URLS_PERMITIDAS.has(requisicao.url)) {
+    if (requisicao.headers.has("Authorization")) return;
+
+    const url = new URL(requisicao.url);
+
+    if (url.origin !== self.location.origin) return;
+
+    /* PAGINAS: REDE SEM ARMAZENAR DADOS */
+
+    if (requisicao.mode === "navigate") {
+
+        evento.respondWith(
+
+            fetch(requisicao, {
+                cache: "no-store"
+            }).catch(async () => {
+
+                const cache =
+                    await caches.open(CACHE_NAME);
+
+                return await cache.match(URL_OFFLINE)
+                    || Response.error();
+            })
+        );
+
         return;
     }
 
-    if (requisicao.headers.has("Authorization")) {
-        return;
-    }
+    /* SOMENTE ARQUIVOS ESTATICOS AUTORIZADOS */
 
-    evento.respondWith((async () => {
+    if (!URLS_PERMITIDAS.has(url.href)) return;
 
-        const cache = await caches.open(CACHE_NAME);
+    evento.respondWith(
 
-        try {
+        (async () => {
 
-            const resposta = await fetch(
-                requisicao,
-                { cache: "no-cache" }
-            );
+            const cache =
+                await caches.open(CACHE_NAME);
 
-            if (
-                resposta.ok &&
-                resposta.type === "basic" &&
-                !resposta.redirected
-            ) {
+            try {
 
-                await cache.put(
+                const resposta = await fetch(
                     requisicao,
-                    resposta.clone()
+                    { cache: "no-cache" }
                 );
+
+                if (
+                    resposta.ok &&
+                    resposta.type === "basic" &&
+                    !resposta.redirected
+                ) {
+
+                    await cache.put(
+                        requisicao,
+                        resposta.clone()
+                    );
+                }
+
+                return resposta;
+
+            } catch {
+
+                return await cache.match(requisicao)
+                    || Response.error();
             }
 
-            return resposta;
-
-        } catch (erro) {
-
-            const armazenado =
-                await cache.match(requisicao);
-
-            return armazenado || Response.error();
-
-        }
-
-    })());
-
+        })()
+    );
 });
 
-/* ATUALIZACAO DO APLICATIVO */
+/* ATUALIZACAO SOLICITADA PELO USUARIO */
 
 self.addEventListener("message", evento => {
 
-    if (
-        evento.data?.tipo === "ATUALIZAR_APP"
-    ) {
+    if (evento.data?.tipo === "ATUALIZAR_APP" ||
+        evento.data === "ATUALIZAR_APP") {
 
         self.skipWaiting();
-
     }
-
 });
