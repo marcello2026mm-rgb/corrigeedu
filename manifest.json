@@ -23,6 +23,33 @@
     ],
     "prefer_related_applications": false,
     
+"shortcuts": [
+    {
+        "name": "Corrigir avaliação",
+        "short_name": "Corrigir",
+        "description": "Acessar a correção de avaliações",
+        "url": "./index.html?atalho=corrigir"
+    },
+    {
+        "name": "Minhas avaliações",
+        "short_name": "Provas",
+        "description": "Gerenciar avaliações e gabaritos",
+        "url": "./index.html?atalho=avaliacoes"
+    },
+    {
+        "name": "Notas e resultados",
+        "short_name": "Notas",
+        "description": "Consultar notas dos alunos",
+        "url": "./index.html?atalho=resultados"
+    },
+    {
+        "name": "Relatórios pedagógicos",
+        "short_name": "Relatórios",
+        "description": "Consultar o desempenho escolar",
+        "url": "./index.html?atalho=relatorios"
+    }
+],
+
 "screenshots": [
     {
         "src": "./screenshot-mobile.png",
