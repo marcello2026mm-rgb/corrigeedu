@@ -108,10 +108,64 @@ function mostrarLogin(modo = "login") {
                     role="status" aria-live="polite"></div>
 
                 <div class="login-rodape">
-                    🔒 Acesso individual
-                    <br><br>
-                    CorrigeEdu 2.0.2
-                </div>
+
+    🔒 Acesso individual
+
+    <div role="navigation"
+         aria-label="Informações sobre o CorrigeEdu"
+         style="
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:10px;
+            margin:18px 0;
+         ">
+
+        <a href="./apresentacao.html"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="color:#164e63;">
+
+            Apresentação
+
+        </a>
+
+        <a href="./ajuda.html"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="color:#164e63;">
+
+            Central de Ajuda
+
+        </a>
+
+        <a href="./politica-de-privacidade.html"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="color:#164e63;">
+
+            Política de Privacidade
+
+        </a>
+
+        <a href="./exclusao-de-conta.html"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="color:#164e63;">
+
+            Exclusão de Conta
+
+        </a>
+
+    </div>
+
+    <div style="color:#64748b;font-size:12px;">
+
+        CorrigeEdu © 2026
+
+    </div>
+
+</div>
             </div>
         </div>
     `;
