@@ -1,10 +1,10 @@
 
 /* ========================================
-   CORRIGEEDU - VERSAO 2.2.8
+   CORRIGEEDU - VERSAO 2.3.0
    Service Worker e pagina offline
 ======================================== */
 
-const CACHE_NAME = "corrigeedu-estatico-2.2.8";
+const CACHE_NAME = "corrigeedu-estatico-2.3.0";
 
 const ARQUIVOS_ESTATICOS = [
     "./visual.css",
