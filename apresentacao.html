@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#164e63">
+
+<title>CorrigeEdu - Correção de Avaliações</title>
+
+<link rel="icon" href="./icone-192.png">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: bold;
+    color: #164e63;
+}
+
+.marca img {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+}
+
+.banner {
+    background: linear-gradient(
+        135deg,
+        #164e63,
+        #0e7490
+    );
+    color: white;
+    padding: 45px 0;
+}
+
+.apresentacao {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    align-items: center;
+    gap: 35px;
+}
+
+h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+h2 {
+    color: #164e63;
+    margin-bottom: 25px;
+}
+
+.descricao {
+    font-size: 18px;
+    color: #cffafe;
+    max-width: 650px;
+}
+
+.botao {
+    display: inline-block;
+    background: #15803d;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 15px 24px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.botao:hover {
+    background: #166534;
+}
+
+.botao:focus-visible {
+    outline: 3px solid #0891b2;
+    outline-offset: 4px;
+}
+
+.celular {
+    width: 100%;
+    max-width: 260px;
+    display: block;
+    margin: auto;
+    border: 7px solid #0f172a;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px #00000030;
+}
+
+.recursos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.card h3 {
+    color: #164e63;
+    margin-top: 10px;
+}
+
+.icone {
+    font-size: 32px;
+}
+
+.aviso {
+    background: #fff7ed;
+    border-left: 4px solid #ea580c;
+    color: #9a3412;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.como-funciona {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+}
+
+.como-funciona li {
+    padding: 8px 0;
+}
+
+.acesso {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer {
+    background: #164e63;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+@media (max-width: 720px) {
+
+    .apresentacao {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .recursos {
+        grid-template-columns: 1fr;
+    }
+
+    .celular {
+        margin-top: 15px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="container">
+
+        <div class="marca">
+
+            <img src="./icone-192.png" alt=""
+                 onerror="this.hidden=true">
+
+            CorrigeEdu
+
+        </div>
+
+    </div>
+
+</header>
+
+<section class="banner">
+
+    <div class="container apresentacao">
+
+        <div>
+
+            <h1>
+                Mais praticidade na correção de avaliações.
+            </h1>
+
+            <p class="descricao">
+
+                Organize suas turmas, corrija avaliações
+                pelo celular e acompanhe o desempenho
+                dos seus alunos.
+
+            </p>
+
+            <a class="botao" href="./index.html">
+
+                Acessar o CorrigeEdu
+
+            </a>
+
+        </div>
+
+        <div>
+
+            <img
+                class="celular"
+                src="./screenshot-mobile.png"
+                alt="Interface do CorrigeEdu no celular"
+                onerror="this.hidden=true">
+
+        </div>
+
+    </div>
+
+</section>
+
+<main class="container">
+
+    <div class="aviso">
+
+        <strong>Versão em desenvolvimento.</strong>
+
+        Utilize dados fictícios enquanto os testes
+        de segurança e funcionamento são concluídos.
+
+    </div>
+
+    <h2>Conheça as funcionalidades</h2>
+
+    <div class="recursos">
+
+        <article class="card">
+
+            <div class="icone">👥</div>
+
+            <h3>Turmas e alunos</h3>
+
+            <p>
+                Organize os cadastros das suas turmas
+                e alunos em um único ambiente.
+            </p>
+
+        </article>
+
+        <article class="card">
+
+            <div class="icone">📝</div>
+
+            <h3>Avaliações e gabaritos</h3>
+
+            <p>
+                Crie avaliações personalizadas e
+                cadastre seus gabaritos oficiais.
+            </p>
+
+        </article>
+
+        <article class="card">
+
+            <div class="icone">📷</div>
+
+            <h3>Correção inteligente</h3>
+
+            <p>
+                Utilize cartões-resposta, QR Code,
+                leitura óptica e correção manual.
+            </p>
+
+        </article>
+
+        <article class="card">
+
+            <div class="icone">📊</div>
+
+            <h3>Notas e resultados</h3>
+
+            <p>
+                Consulte as notas, os acertos e
+                os erros das avaliações.
+            </p>
+
+        </article>
+
+        <article class="card">
+
+            <div class="icone">☁️</div>
+
+            <h3>Armazenamento online</h3>
+
+            <p>
+                Acesse os registros da sua conta
+                em dispositivos conectados à internet.
+            </p>
+
+        </article>
+
+        <article class="card">
+
+            <div class="icone">📱</div>
+
+            <h3>Mobilidade</h3>
+
+            <p>
+                Utilize o CorrigeEdu pelo navegador
+                do celular ou computador.
+            </p>
+
+        </article>
+
+    </div>
+
+    <br>
+
+    <section class="como-funciona">
+
+        <h2>Como funciona?</h2>
+
+        <ol>
+
+            <li>Entre na sua conta de teste.</li>
+
+            <li>Cadastre turmas e alunos fictícios.</li>
+
+            <li>Crie uma avaliação e seu gabarito.</li>
+
+            <li>Gere os cartões de respostas.</li>
+
+            <li>Realize a correção.</li>
+
+            <li>Consulte as notas dos alunos.</li>
+
+        </ol>
+
+    </section>
+
+    <section class="acesso">
+
+        <h2>Conheça o CorrigeEdu</h2>
+
+        <p>
+            Tecnologia para facilitar o trabalho docente.
+        </p>
+
+        <a class="botao" href="./index.html">
+
+            Entrar no aplicativo
+
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <strong>CorrigeEdu</strong>
+
+    <p>Tecnologia a serviço da educação.</p>
+
+</footer>
+
+</body>
+
+</html>
