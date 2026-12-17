@@ -23,6 +23,23 @@
     ],
     "prefer_related_applications": false,
     
+"screenshots": [
+    {
+        "src": "./screenshot-mobile.png",
+        "sizes": "754x1600",
+        "type": "image/png",
+        "form_factor": "narrow",
+        "label": "CorrigeEdu no celular"
+    },
+    {
+        "src": "./screenshot-desktop.png",
+        "sizes": "1342x601",
+        "type": "image/png",
+        "form_factor": "wide",
+        "label": "Painel de gerenciamento do CorrigeEdu"
+    }
+],
+
 "icons": [
     {
         "src": "./icone-192.png",
