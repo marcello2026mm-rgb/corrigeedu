@@ -440,3 +440,132 @@ bloquearAplicativo = function() {
 console.log(
     "CorrigeEdu: navegacao 2.1.6 carregada."
 );
+
+/* ========================================
+   CORRIGEEDU - VERSAO 2.2.4
+   Ajuste responsivo do menu inferior
+======================================== */
+
+function corrigirMenuResponsivoCE() {
+
+    if (document.getElementById(
+        "estilosResponsivosCE224"
+    )) return;
+
+    const estilo = document.createElement("style");
+
+    estilo.id = "estilosResponsivosCE224";
+
+    estilo.textContent = `
+
+        #ceNavegacaoInferior {
+            display: grid !important;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0 !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 5px 2px !important;
+            padding-bottom: calc(
+                5px + env(safe-area-inset-bottom, 0px)
+            ) !important;
+            align-items: center !important;
+            background: #ffffff !important;
+        }
+
+        #ceNavegacaoInferior .ce-nav-botao {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            min-height: 58px !important;
+            padding: 3px 0 !important;
+            margin: 0 !important;
+            gap: 3px !important;
+            font-size: 11px !important;
+            line-height: 1.2 !important;
+            box-sizing: border-box !important;
+            box-shadow: none !important;
+            background: transparent !important;
+        }
+
+        #ceNavegacaoInferior .ce-nav-icone {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 32px !important;
+            height: 32px !important;
+            font-size: 21px !important;
+            line-height: 1 !important;
+            margin: 0 !important;
+            border-radius: 10px !important;
+        }
+
+        #ceNavegacaoInferior .ce-nav-texto {
+            display: block !important;
+            font-size: 10px !important;
+            font-weight: 600 !important;
+            line-height: 1.2 !important;
+            letter-spacing: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            white-space: nowrap !important;
+            max-width: 100% !important;
+            text-align: center !important;
+        }
+
+        #ceNavegacaoInferior
+        .ce-nav-central .ce-nav-icone {
+            width: 38px !important;
+            height: 38px !important;
+            font-size: 23px !important;
+            background: #15803d !important;
+            color: white !important;
+            border-radius: 12px !important;
+        }
+
+        #ceNavegacaoInferior
+        .ce-nav-botao.ativo {
+            color: #15803d !important;
+        }
+
+        @media screen and (max-width: 360px) {
+
+            #ceNavegacaoInferior .ce-nav-texto {
+                font-size: 9px !important;
+            }
+        }
+
+        body:not(.autenticacao-bloqueada) main {
+            padding-bottom: calc(
+                85px + env(safe-area-inset-bottom, 0px)
+            ) !important;
+        }
+
+        body.autenticacao-bloqueada
+        #ceNavegacaoInferior {
+            display: none !important;
+        }
+
+        @media print {
+
+            #ceNavegacaoInferior {
+                display: none !important;
+            }
+
+            body main {
+                padding-bottom: 0 !important;
+            }
+        }
+    `;
+
+    document.head.appendChild(estilo);
+}
+
+corrigirMenuResponsivoCE();
+
+console.log(
+    "CorrigeEdu: ajuste responsivo 2.2.4 carregado."
+);
+
