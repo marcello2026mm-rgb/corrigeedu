@@ -1,34 +1,58 @@
 
-/* CORRIGEEDU 2.0.3 */
-/* SINCRONIZACAO COM SUPABASE */
+/* ========================================
+   CORRIGEEDU - VERSAO 2.2.9
+   Sincronizacao e conexao automatica
+======================================== */
 
 let dadosOnlineCorrigeEdu = null;
+let geracaoSincronizacaoCE = 0;
+let verificandoConexaoCE = false;
 
 function professorConectado() {
+
     return usuarioCorrigeEdu?.id || null;
 }
 
-async function consultarDadosOnline(tabela, campo, professorId) {
+/* CONSULTA DOS DADOS ONLINE */
 
-    const { data, error } = await bancoSupabase
-        .from(tabela)
-        .select("*")
-        .eq(campo, professorId);
+async function consultarDadosOnline(
+    tabela, campo, professorId
+) {
 
-    if (error) throw error;
+    const registros = [];
+    const limite = 500;
 
-    return data || [];
+    for (let inicio = 0; ; inicio += limite) {
+
+        if (professorConectado() !== professorId) {
+            throw new Error("Sessão alterada.");
+        }
+
+        const { data, error } = await bancoSupabase
+            .from(tabela)
+            .select("*")
+            .eq(campo, professorId)
+            .order("id")
+            .range(inicio, inicio + limite - 1);
+
+        if (error) throw error;
+
+        registros.push(...(data || []));
+
+        if (!data || data.length < limite) break;
+    }
+
+    return registros;
 }
 
 async function carregarDadosOnline() {
 
     const professorId = professorConectado();
+    const geracao = geracaoSincronizacaoCE;
 
     if (!professorId) {
         throw new Error("Professor não autenticado.");
     }
-
-    dadosOnlineCorrigeEdu = null;
 
     const [
         perfilOnline,
@@ -65,12 +89,15 @@ async function carregarDadosOnline() {
 
     ]);
 
-    if (professorConectado() !== professorId) {
-        throw new Error("A conta conectada foi alterada.");
+    if (
+        professorConectado() !== professorId ||
+        geracao !== geracaoSincronizacaoCE
+    ) {
+        throw new Error("Sessão alterada.");
     }
 
     if (perfilOnline.length !== 1) {
-        throw new Error("Perfil do professor não encontrado.");
+        throw new Error("Perfil não encontrado.");
     }
 
     dadosOnlineCorrigeEdu = {
@@ -86,65 +113,132 @@ async function carregarDadosOnline() {
     return dadosOnlineCorrigeEdu;
 }
 
+/* INDICADOR DE CONEXAO */
+
+function atualizarStatusSincronizacaoCE(
+    tipo, titulo, descricao
+) {
+
+    const painel = $("painelSincronizacao");
+    const status = $("statusSincronizacao");
+    const detalhe = $("detalheSincronizacao");
+
+    if (!painel || !status || !detalhe) return;
+
+    painel.dataset.estado = tipo;
+
+    status.textContent = titulo;
+    detalhe.textContent = descricao;
+}
+
+/* VERIFICACAO LEVE DO BANCO DE DADOS */
+
 async function testarSincronizacao() {
 
-    const status = $("statusSincronizacao");
+    const professorId = professorConectado();
+    const geracao = geracaoSincronizacaoCE;
     const botao = $("botaoSincronizacao");
 
-    if (!status || !botao) return;
+    if (!professorId || !botao) return;
 
+    if (verificandoConexaoCE) return;
+
+    if (!navigator.onLine) {
+
+        atualizarStatusSincronizacaoCE(
+            "offline",
+            "⚠ Sem conexão",
+            "Verifique sua conexão com a internet."
+        );
+
+        return;
+    }
+
+    verificandoConexaoCE = true;
     botao.disabled = true;
 
-    status.textContent = "Consultando banco de dados...";
-    status.style.color = "#0369a1";
+    atualizarStatusSincronizacaoCE(
+        "verificando",
+        "⏳ Verificando conexão...",
+        "Consultando o armazenamento online."
+    );
+
+    const controlador = new AbortController();
+
+    const tempoLimite = setTimeout(
+        () => controlador.abort(),
+        10000
+    );
 
     try {
 
-        const dados = await carregarDadosOnline();
+        const { data, error } = await bancoSupabase
+            .from("professores")
+            .select("id")
+            .eq("id", professorId)
+            .abortSignal(controlador.signal)
+            .maybeSingle();
 
-        if (!status.isConnected ||
-            professorConectado() !== dados.professorId) {
+        if (error) throw error;
+
+        if (
+            geracao !== geracaoSincronizacaoCE ||
+            professorConectado() !== professorId
+        ) return;
+
+        if (!navigator.onLine) {
+
+            atualizarStatusSincronizacaoCE(
+                "offline",
+                "⚠ Sem conexão",
+                "Verifique sua conexão com a internet."
+            );
+
             return;
         }
 
-        status.style.color = "#15803d";
+        if (!data || data.id !== professorId) {
 
-        status.textContent =
+            throw new Error(
+                "Perfil indisponível."
+            );
+        }
 
-            "Conexão realizada com sucesso!\n\n" +
-
-            "Perfil encontrado: SIM\n" +
-
-            "Turmas online: " +
-            dados.turmas.length + "\n" +
-
-            "Alunos online: " +
-            dados.alunos.length + "\n" +
-
-            "Avaliações online: " +
-            dados.avaliacoes.length + "\n" +
-
-            "Questões cadastradas: " +
-            dados.gabaritos.length + "\n" +
-
-            "Resultados online: " +
-            dados.resultados.length;
+        atualizarStatusSincronizacaoCE(
+            "online",
+            "✓ Conectado ao Supabase",
+            "Armazenamento online disponível."
+        );
 
     } catch (erro) {
 
-        dadosOnlineCorrigeEdu = null;
+        if (
+            geracao !== geracaoSincronizacaoCE ||
+            professorConectado() !== professorId
+        ) return;
 
-        status.style.color = "#dc2626";
-
-        status.textContent =
-            "Erro de sincronização: " + erro.message;
+        atualizarStatusSincronizacaoCE(
+            "offline",
+            "⚠ Conexão indisponível",
+            "Não foi possível confirmar o acesso ao banco."
+        );
 
     } finally {
 
-        botao.disabled = false;
+        clearTimeout(tempoLimite);
 
+        if (geracao === geracaoSincronizacaoCE) {
+
+            verificandoConexaoCE = false;
+
+            if (botao.isConnected) {
+                botao.disabled = false;
+            }
+        }
     }
 }
+
+/* PAINEL COMPACTO */
 
 function mostrarPainelSincronizacao() {
 
@@ -160,43 +254,65 @@ function mostrarPainelSincronizacao() {
 
     painel.id = "painelSincronizacao";
 
-    painel.className = "painel";
+    painel.dataset.estado = "verificando";
 
     painel.innerHTML = `
 
-        <h3>☁️ Armazenamento online</h3>
+        <div class="ce-sync-linha">
 
-        <p>
-            Teste de conexão com o banco de dados
-            individual do professor.
-        </p>
+            <div id="statusSincronizacao"
+                 role="status"
+                 aria-live="polite">
 
-        <button
-            id="botaoSincronizacao"
-            class="btn verde largo"
-            onclick="testarSincronizacao()">
+                Verificando conexão...
 
-            Testar conexão online
+            </div>
 
-        </button>
+            <button
+                type="button"
+                id="botaoSincronizacao"
+                aria-label="Verificar conexão novamente"
+                title="Verificar conexão"
+                onclick="testarSincronizacao()">
 
-        <div id="statusSincronizacao"
-            role="status"
-            style="
-                white-space:pre-line;
-                margin-top:12px;
-                font-size:14px;
-                line-height:1.6;
-            ">
+                ↻
 
-            Aguardando teste de conexão.
+            </button>
+
+        </div>
+
+        <div id="detalheSincronizacao">
+
+            Consultando armazenamento online.
 
         </div>
 
     `;
 
     conta.after(painel);
+
+    testarSincronizacao();
 }
+
+/* EVENTOS DE CONEXAO */
+
+window.addEventListener("online", () => {
+
+    if (professorConectado()) {
+        testarSincronizacao();
+    }
+});
+
+window.addEventListener("offline", () => {
+
+    if (!professorConectado()) return;
+
+    atualizarStatusSincronizacaoCE(
+        "offline",
+        "⚠ Sem conexão",
+        "Verifique sua conexão com a internet."
+    );
+});
 
 /* INTEGRACAO COM AUTENTICACAO */
 
@@ -205,13 +321,18 @@ const liberarOriginalSincronizacao =
 
 liberarAplicativo = function(usuario) {
 
+    geracaoSincronizacaoCE++;
     dadosOnlineCorrigeEdu = null;
+    verificandoConexaoCE = false;
 
-    liberarOriginalSincronizacao(usuario);
+    const retorno =
+        liberarOriginalSincronizacao(usuario);
 
     if (professorConectado()) {
         mostrarPainelSincronizacao();
     }
+
+    return retorno;
 };
 
 const bloquearOriginalSincronizacao =
@@ -219,43 +340,99 @@ const bloquearOriginalSincronizacao =
 
 bloquearAplicativo = function() {
 
+    geracaoSincronizacaoCE++;
     dadosOnlineCorrigeEdu = null;
+    verificandoConexaoCE = false;
 
     $("painelSincronizacao")?.remove();
 
-    bloquearOriginalSincronizacao();
+    return bloquearOriginalSincronizacao();
 };
+
+/* IDENTIDADE VISUAL */
 
 const estiloSincronizacao =
     document.createElement("style");
 
 estiloSincronizacao.textContent = `
 
-#painelSincronizacao {
-
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 12px;
-    padding: 15px;
-    margin-bottom: 15px;
-
-}
-
-#painelSincronizacao h3 {
-
-    color: #166534;
-    margin-top: 0;
-
-}
-
-@media print {
-
     #painelSincronizacao {
-        display: none !important;
+
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        color: #166534;
+
     }
 
-}
+    #painelSincronizacao .ce-sync-linha {
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+
+    }
+
+    #statusSincronizacao {
+
+        font-size: 13px;
+        font-weight: 700;
+
+    }
+
+    #detalheSincronizacao {
+
+        font-size: 11px;
+        line-height: 1.5;
+
+    }
+
+    #botaoSincronizacao {
+
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: none;
+        border-radius: 8px;
+        background: #dcfce7;
+        color: #166534;
+        font-size: 21px;
+        cursor: pointer;
+
+    }
+
+    #painelSincronizacao[data-estado="verificando"] {
+
+        background: #eff6ff;
+        border-color: #bfdbfe;
+        color: #1d4ed8;
+
+    }
+
+    #painelSincronizacao[data-estado="offline"] {
+
+        background: #fff7ed;
+        border-color: #fed7aa;
+        color: #9a3412;
+
+    }
+
+    @media print {
+
+        #painelSincronizacao {
+            display: none !important;
+        }
+
+    }
 
 `;
 
 document.head.appendChild(estiloSincronizacao);
+
+console.log(
+    "CorrigeEdu: sincronizacao 2.2.9 carregada."
+);
