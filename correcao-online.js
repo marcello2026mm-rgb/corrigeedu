@@ -602,3 +602,325 @@ bloquearAplicativo = function() {
 
     bloquearOriginalCorrecaoOnline();
 };
+
+/* CORRIGEEDU - CORRECAO MANUAL ONLINE */
+
+const abrirAntesManualCE = abrirCorrecao;
+const identificarManualCE = identificarCartao;
+
+abrirCorrecao = function() {
+
+    const retorno = abrirAntesManualCE();
+
+    instalarCorrecaoManualCE();
+
+    return retorno;
+};
+
+function instalarCorrecaoManualCE() {
+
+    const tela = $("telaCorrecao");
+
+    if (!tela) return;
+
+    $("painelCorrecaoManualCE")?.remove();
+
+    const painel = document.createElement("section");
+
+    painel.id = "painelCorrecaoManualCE";
+    painel.className = "painel";
+
+    painel.innerHTML = `
+
+        <button type="button"
+            class="btn verde largo"
+            id="botaoManualCE">
+
+            ✍️ Corrigir manualmente
+
+        </button>
+
+        <div id="camposManualCE" hidden>
+
+            <h3>Correção manual</h3>
+
+            <label for="avaliacaoManualCE">
+                Avaliação
+            </label>
+
+            <select id="avaliacaoManualCE" disabled>
+            </select>
+
+            <label for="alunoManualCE">
+                Aluno
+            </label>
+
+            <select id="alunoManualCE" disabled>
+            </select>
+
+            <button type="button"
+                class="btn largo"
+                id="confirmarManualCE"
+                style="margin-top:12px"
+                disabled>
+
+                Preencher respostas
+
+            </button>
+
+            <p id="statusManualCE"
+                role="status"
+                aria-live="polite">
+            </p>
+
+        </div>
+    `;
+
+    tela.prepend(painel);
+
+    const abrirManual =
+        painel.querySelector("#botaoManualCE");
+
+    const campos =
+        painel.querySelector("#camposManualCE");
+
+    const aval =
+        painel.querySelector("#avaliacaoManualCE");
+
+    const aluno =
+        painel.querySelector("#alunoManualCE");
+
+    const confirmar =
+        painel.querySelector("#confirmarManualCE");
+
+    const status =
+        painel.querySelector("#statusManualCE");
+
+    abrirManual.onclick = async function() {
+
+        if (salvandoCorrecaoOnline) return;
+
+        const professorId = professorConectado();
+
+        if (!professorId) return;
+
+        pararCamera();
+
+        const sessao = ++sessaoCorrecaoOnline;
+
+        identidadeCorrecaoOnline = null;
+        cartaoIdentificado = null;
+
+        $("dadosCorrecao")?.replaceChildren();
+
+        if (typeof omrImagem !== "undefined") {
+            omrImagem = null;
+        }
+
+        if (typeof omrIdentidade !== "undefined") {
+            omrIdentidade = null;
+        }
+
+        if (typeof omrPontos !== "undefined") {
+            omrPontos = [];
+        }
+
+        campos.hidden = false;
+
+        abrirManual.disabled = true;
+        aval.disabled = true;
+        aluno.disabled = true;
+        confirmar.disabled = true;
+
+        aval.replaceChildren(
+            new Option("Carregando avaliações...", "")
+        );
+
+        aluno.replaceChildren(
+            new Option("Selecione uma avaliação", "")
+        );
+
+        status.textContent =
+            "Consultando o Supabase...";
+
+        const valido = () =>
+            painel.isConnected &&
+            tela.classList.contains("ativa") &&
+            professorConectado() === professorId &&
+            sessaoCorrecaoOnline === sessao;
+
+        try {
+
+            const consultas = await Promise.all([
+
+                bancoSupabase
+                    .from("avaliacoes")
+                    .select("id,nome,disciplina,turma_id")
+                    .eq("professor_id", professorId)
+                    .order("nome"),
+
+                bancoSupabase
+                    .from("alunos")
+                    .select("id,nome,turma_id")
+                    .eq("professor_id", professorId)
+                    .order("nome"),
+
+                bancoSupabase
+                    .from("turmas")
+                    .select("id,nome")
+                    .eq("professor_id", professorId)
+
+            ]);
+
+            for (const consulta of consultas) {
+
+                if (consulta.error) {
+                    throw consulta.error;
+                }
+
+            }
+
+            if (!valido()) return;
+
+            const avaliacoes = consultas[0].data || [];
+            const alunos = consultas[1].data || [];
+            const turmas = consultas[2].data || [];
+
+            aval.replaceChildren(
+                new Option("Selecione a avaliação", "")
+            );
+
+            for (const a of avaliacoes) {
+
+                const nomeTurma =
+                    turmas.find(
+                        t => t.id === a.turma_id
+                    )?.nome || "";
+
+                aval.add(
+                    new Option(
+                        a.nome + " - " + nomeTurma,
+                        a.id
+                    )
+                );
+
+            }
+
+            aval.disabled = !avaliacoes.length;
+
+            status.textContent = avaliacoes.length
+                ? "Selecione a avaliação."
+                : "Nenhuma avaliação disponível.";
+
+            aval.onchange = function() {
+
+                if (!valido()) return;
+
+                const a = avaliacoes.find(
+                    item => item.id === aval.value
+                );
+
+                aluno.replaceChildren(
+                    new Option("Selecione o aluno", "")
+                );
+
+                confirmar.disabled = true;
+
+                const disponiveis = a
+                    ? alunos.filter(
+                        item => item.turma_id === a.turma_id
+                    )
+                    : [];
+
+                for (const item of disponiveis) {
+
+                    aluno.add(
+                        new Option(item.nome, item.id)
+                    );
+
+                }
+
+                aluno.disabled = !disponiveis.length;
+
+                status.textContent = !a
+                    ? "Selecione a avaliação."
+                    : disponiveis.length
+                        ? "Selecione o aluno."
+                        : "Nenhum aluno cadastrado nesta turma.";
+
+            };
+
+            aluno.onchange = function() {
+
+                confirmar.disabled =
+                    !valido() ||
+                    !aval.value ||
+                    !aluno.value;
+
+            };
+
+            confirmar.onclick = async function() {
+
+                if (!valido() ||
+                    salvandoCorrecaoOnline) return;
+
+                const a = avaliacoes.find(
+                    item => item.id === aval.value
+                );
+
+                const estudante = alunos.find(
+                    item => item.id === aluno.value
+                );
+
+                if (!a ||
+                    !estudante ||
+                    estudante.turma_id !== a.turma_id) {
+
+                    status.textContent =
+                        "Selecione uma avaliação e um aluno da mesma turma.";
+
+                    return;
+
+                }
+
+                confirmar.disabled = true;
+
+                campos.hidden = true;
+
+                await identificarManualCE(
+                    JSON.stringify({
+
+                        sistema: "CorrigeEdu",
+                        modelo: 1,
+                        layout: 2,
+                        avaliacao: a.id,
+                        aluno: estudante.id,
+                        turma: a.turma_id
+
+                    })
+                );
+
+            };
+
+        } catch (erro) {
+
+            if (valido()) {
+
+                status.textContent =
+                    "Erro ao carregar: " + erro.message;
+
+            }
+
+        } finally {
+
+            if (painel.isConnected) {
+
+                abrirManual.disabled = false;
+
+            }
+
+        }
+
+    };
+
+}
